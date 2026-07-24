@@ -81,7 +81,9 @@ export default function Bingo({ playerKey, onReset }: Props) {
         prevWon.current = wonNow
         setWinners(winnersNow)
         setPlayer(self)
-        setLoaded(true)
+        // Prvni snapshot muze prijit z prazdne lokalni cache; bez tehle
+        // podminky by se pred odpovedi serveru mihla hlaska o nenalezene karte.
+        if (self || !snapshot.metadata.fromCache) setLoaded(true)
       },
       () => setLoaded(true),
     )
@@ -193,6 +195,15 @@ export default function Bingo({ playerKey, onReset }: Props) {
           Bingo už mají: {winners.join(', ')}
         </p>
       )}
+
+      <div className="mx-auto mt-8 max-w-md text-center">
+        <button
+          onClick={onReset}
+          className="text-xs text-stone-400 underline underline-offset-2 active:text-stone-600"
+        >
+          Změnit přezdívku
+        </button>
+      </div>
 
       <div className="pointer-events-none fixed inset-x-0 top-3 z-40 flex flex-col items-center gap-2 px-4">
         {toasts.map((toast) => (
