@@ -31,11 +31,11 @@ export default function NicknameModal({ current, onSwitch, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 px-6"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xs rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-xs rounded-3xl bg-white p-6 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 className="text-center text-lg font-semibold text-stone-800">
@@ -53,12 +53,12 @@ export default function NicknameModal({ current, onSwitch, onClose }: Props) {
             autoComplete="off"
             autoCapitalize="off"
             maxLength={30}
-            className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-800 outline-none focus:border-amber-500"
+            className="w-full rounded-2xl border border-orange-200 bg-white/90 px-4 py-3 text-base text-stone-800 shadow-sm outline-none transition-colors focus:border-emerald-400"
           />
           <button
             type="submit"
             disabled={switching}
-            className="w-full rounded-xl bg-amber-500 py-3 text-base font-semibold text-white transition-colors active:bg-amber-600 disabled:opacity-50"
+            className="w-full rounded-full bg-emerald-500 py-3 text-base font-semibold text-white shadow-md shadow-emerald-500/25 transition-all duration-150 active:scale-95 active:bg-emerald-600 disabled:opacity-50"
           >
             {switching ? 'Měním...' : 'Změnit'}
           </button>
