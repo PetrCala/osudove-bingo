@@ -32,7 +32,7 @@ export default function Landing({ onJoin }: Props) {
         Osudové bingo
       </h1>
       <p className="mt-2 text-sm text-stone-500">
-        Zadej přezdívku a hraj o slávu u sudu.
+        Zadej přezdívku a vylosuj si osudové bingo.
       </p>
       <form onSubmit={submit} className="mt-8 flex w-full max-w-xs flex-col gap-3">
         <input
