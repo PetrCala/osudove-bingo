@@ -27,8 +27,8 @@ export default function Landing({ onJoin }: Props) {
   }
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-amber-50 px-6">
-      <h1 className="text-3xl font-bold tracking-tight text-stone-800">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-gradient-to-br from-orange-100 via-amber-50 to-lime-100 px-6">
+      <h1 className="bg-gradient-to-r from-orange-500 via-amber-500 to-emerald-500 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent">
         Osudové bingo
       </h1>
       <p className="mt-2 text-sm text-stone-500">
@@ -43,12 +43,12 @@ export default function Landing({ onJoin }: Props) {
           autoComplete="off"
           autoCapitalize="off"
           maxLength={30}
-          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-800 outline-none focus:border-amber-500"
+          className="w-full rounded-2xl border border-orange-200 bg-white/90 px-4 py-3 text-base text-stone-800 shadow-sm outline-none transition-colors focus:border-emerald-400"
         />
         <button
           type="submit"
           disabled={joining}
-          className="w-full rounded-xl bg-amber-500 py-3 text-base font-semibold text-white transition-colors active:bg-amber-600 disabled:opacity-50"
+          className="w-full rounded-full bg-emerald-500 py-3 text-base font-semibold text-white shadow-md shadow-emerald-500/25 transition-all duration-150 active:scale-95 active:bg-emerald-600 disabled:opacity-50"
         >
           {joining ? 'Vstupuji...' : 'Vstoupit'}
         </button>
