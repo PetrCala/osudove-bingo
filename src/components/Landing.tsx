@@ -27,11 +27,11 @@ export default function Landing({ onJoin }: Props) {
   }
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-amber-50 px-6">
-      <h1 className="text-3xl font-bold tracking-tight text-stone-800">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#17120e] px-6">
+      <h1 className="font-serif text-4xl font-bold tracking-wide text-amber-200">
         Osudové bingo
       </h1>
-      <p className="mt-2 text-sm text-stone-500">
+      <p className="mt-2 text-sm text-stone-400">
         Zadej přezdívku a hraj o slávu u sudu.
       </p>
       <form onSubmit={submit} className="mt-8 flex w-full max-w-xs flex-col gap-3">
@@ -43,16 +43,16 @@ export default function Landing({ onJoin }: Props) {
           autoComplete="off"
           autoCapitalize="off"
           maxLength={30}
-          className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-800 outline-none focus:border-amber-500"
+          className="w-full rounded-xl border border-amber-200/15 bg-[#241b13] px-4 py-3 text-base text-amber-50 placeholder:text-stone-500 outline-none focus:border-amber-400/60"
         />
         <button
           type="submit"
           disabled={joining}
-          className="w-full rounded-xl bg-amber-500 py-3 text-base font-semibold text-white transition-colors active:bg-amber-600 disabled:opacity-50"
+          className="w-full rounded-xl bg-amber-400 py-3 text-base font-semibold text-stone-950 transition-colors active:bg-amber-300 disabled:opacity-50"
         >
           {joining ? 'Vstupuji...' : 'Vstoupit'}
         </button>
-        {error && <p className="text-center text-sm text-red-600">{error}</p>}
+        {error && <p className="text-center text-sm text-red-400">{error}</p>}
       </form>
     </main>
   )

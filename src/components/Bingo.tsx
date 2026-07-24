@@ -122,21 +122,21 @@ export default function Bingo({ playerKey, onReset }: Props) {
 
   if (!loaded) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-amber-50">
-        <p className="text-stone-500">Načítám...</p>
+      <main className="flex min-h-dvh items-center justify-center bg-[#17120e]">
+        <p className="text-stone-400">Načítám...</p>
       </main>
     )
   }
 
   if (!player) {
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-amber-50 px-6">
-        <p className="text-center text-stone-600">
+      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-[#17120e] px-6">
+        <p className="text-center text-stone-300">
           Tvoje karta se nenašla. Vstup znovu, prosím.
         </p>
         <button
           onClick={onReset}
-          className="rounded-xl bg-amber-500 px-6 py-3 font-semibold text-white active:bg-amber-600"
+          className="rounded-xl bg-amber-400 px-6 py-3 font-semibold text-stone-950 active:bg-amber-300"
         >
           Zpět na začátek
         </button>
@@ -145,12 +145,12 @@ export default function Bingo({ playerKey, onReset }: Props) {
   }
 
   return (
-    <main className="min-h-dvh bg-amber-50 px-3 pb-8 pt-6">
+    <main className="min-h-dvh bg-[#17120e] px-3 pb-8 pt-6">
       <header className="mx-auto max-w-md text-center">
-        <h1 className="text-2xl font-bold tracking-tight text-stone-800">
+        <h1 className="font-serif text-3xl font-bold tracking-wide text-amber-200">
           Osudové bingo
         </h1>
-        <p className="mt-1 text-sm text-stone-500">
+        <p className="mt-1 text-sm text-stone-400">
           {player.nickname}
           {player.won ? ' (už máš bingo)' : ''}
         </p>
@@ -169,12 +169,12 @@ export default function Bingo({ playerKey, onReset }: Props) {
                 tileTextClass(question) +
                 ' ' +
                 (marked
-                  ? 'bg-amber-500 text-amber-50/80'
-                  : 'border border-stone-200 bg-white text-stone-700')
+                  ? 'bg-amber-400 font-medium text-stone-950'
+                  : 'border border-amber-200/10 bg-[#241b13] text-stone-300')
               }
             >
               {marked && (
-                <span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white/90 text-[9px] font-bold text-amber-600">
+                <span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-stone-950/80 text-[9px] font-bold text-amber-300">
                   ✓
                 </span>
               )}
@@ -184,12 +184,12 @@ export default function Bingo({ playerKey, onReset }: Props) {
         })}
       </div>
 
-      <p className="mx-auto mt-4 max-w-md text-center text-xs text-stone-400">
+      <p className="mx-auto mt-4 max-w-md text-center text-xs text-stone-500">
         Odškrtni, co se stalo. Bingo je celá vodorovná řada.
       </p>
 
       {winners.length > 0 && (
-        <p className="mx-auto mt-2 max-w-md text-center text-xs text-stone-500">
+        <p className="mx-auto mt-2 max-w-md text-center text-xs text-amber-200/70">
           Bingo už mají: {winners.join(', ')}
         </p>
       )}
@@ -198,7 +198,7 @@ export default function Bingo({ playerKey, onReset }: Props) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="rounded-full bg-stone-800/90 px-4 py-2 text-sm text-white shadow-lg"
+            className="rounded-full border border-amber-300/25 bg-[#2b2117]/95 px-4 py-2 text-sm text-amber-100 shadow-lg"
           >
             {toast.text}
           </div>

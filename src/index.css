@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Pulnocni pivnice: warm stout background even on overscroll */
+html {
+  background-color: #17120e;
+}
