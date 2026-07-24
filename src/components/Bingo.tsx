@@ -12,9 +12,11 @@ import { CARD_SIZE, winningRow } from '../lib/game'
 import { QUESTIONS } from '../questions'
 import type { Player } from '../types'
 import WinOverlay from './WinOverlay'
+import NicknameModal from './NicknameModal'
 
 type Props = {
   playerKey: string
+  onSwitch: (nickname: string) => Promise<void>
   onReset: () => void
 }
 
@@ -30,12 +32,13 @@ function fireConfetti() {
   }, 300)
 }
 
-export default function Bingo({ playerKey, onReset }: Props) {
+export default function Bingo({ playerKey, onSwitch, onReset }: Props) {
   const [player, setPlayer] = useState<Player | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [winners, setWinners] = useState<string[]>([])
   const [toasts, setToasts] = useState<Toast[]>([])
   const [overlayOpen, setOverlayOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const prevWon = useRef<Map<string, boolean> | null>(null)
   const winPending = useRef(false)
   const toastId = useRef(0)
@@ -50,6 +53,17 @@ export default function Bingo({ playerKey, onReset }: Props) {
       setToasts((current) => current.filter((toast) => toast.id !== id))
     }, 4000)
   }, [])
+
+  // Po prepnuti prezdivky zacina karta cista, bez stavu predchoziho hrace.
+  useEffect(() => {
+    setPlayer(null)
+    setLoaded(false)
+    setOverlayOpen(false)
+    setMenuOpen(false)
+    prevWon.current = null
+    markedRef.current = null
+    winPending.current = false
+  }, [playerKey])
 
   useEffect(() => {
     const unsubscribe = onSnapshot(
@@ -148,6 +162,14 @@ export default function Bingo({ playerKey, onReset }: Props) {
 
   return (
     <main className="min-h-dvh bg-amber-50 px-3 pb-8 pt-6">
+      <button
+        onClick={() => setMenuOpen(true)}
+        aria-label="Menu"
+        className="fixed right-2 top-2 z-30 flex h-10 w-10 items-center justify-center rounded-full text-xl text-stone-400 active:bg-stone-200/60"
+      >
+        ⋮
+      </button>
+
       <header className="mx-auto max-w-md text-center">
         <h1 className="text-2xl font-bold tracking-tight text-stone-800">
           Osudové bingo
@@ -196,14 +218,6 @@ export default function Bingo({ playerKey, onReset }: Props) {
         </p>
       )}
 
-      <div className="mx-auto mt-8 max-w-md text-center">
-        <button
-          onClick={onReset}
-          className="text-xs text-stone-400 underline underline-offset-2 active:text-stone-600"
-        >
-          Změnit přezdívku
-        </button>
-      </div>
 
       <div className="pointer-events-none fixed inset-x-0 top-3 z-40 flex flex-col items-center gap-2 px-4">
         {toasts.map((toast) => (
@@ -217,6 +231,14 @@ export default function Bingo({ playerKey, onReset }: Props) {
       </div>
 
       {overlayOpen && <WinOverlay onClose={() => setOverlayOpen(false)} />}
+
+      {menuOpen && (
+        <NicknameModal
+          current={player.nickname}
+          onSwitch={onSwitch}
+          onClose={() => setMenuOpen(false)}
+        />
+      )}
     </main>
   )
 }

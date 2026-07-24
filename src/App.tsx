@@ -52,5 +52,5 @@ export default function App() {
   if (nickname === null) {
     return <Landing onJoin={join} />
   }
-  return <Bingo playerKey={playerId(nickname)} onReset={reset} />
+  return <Bingo playerKey={playerId(nickname)} onSwitch={join} onReset={reset} />
 }
