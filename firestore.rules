@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// ---------------------------------------------------------------------------
+// This app deliberately has NO server-side auth (a private party bingo for a
+// handful of friends, kept on Firebase's free plan). A nickname acts as the
+// account; anyone with the URL can play, and that is the point.
+//
+// So these rules are intentionally open, but SCOPED to the single collection
+// the app uses, with a strict field whitelist to limit abuse. Everything else
+// is denied.
+// ---------------------------------------------------------------------------
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // One doc per player, keyed by normalized nickname.
+    match /players/{playerId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['nickname', 'card', 'marked', 'createdAt', 'won', 'wonAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.card is list
+        && request.resource.data.card.size() == 16
+        && request.resource.data.marked is list
+        && request.resource.data.marked.size() == 16
+        && request.resource.data.won == false;
+      // Updates may toggle marks and set the won flag; the card and nickname
+      // are frozen and a win can never be revoked.
+      allow update: if request.resource.data.keys().hasOnly(['nickname', 'card', 'marked', 'createdAt', 'won', 'wonAt'])
+        && request.resource.data.nickname == resource.data.nickname
+        && request.resource.data.card == resource.data.card
+        && request.resource.data.marked is list
+        && request.resource.data.marked.size() == 16
+        && (resource.data.won != true || request.resource.data.won == true);
+      allow delete: if false;
+    }
+
+    // Deny anything outside the app's known shape.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
